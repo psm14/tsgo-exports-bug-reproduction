@@ -1,0 +1,18 @@
+{
+  "name": "tsgo-bug-repro",
+  "version": "1.0.0",
+  "description": "Minimal reproduction of tsgo bug with .js files and CommonJS exports",
+  "main": "dist/index.js",
+  "scripts": {
+    "build:tsc": "tsc --outDir dist-tsc",
+    "build:tsgo": "tsgo --outDir dist-tsgo",
+    "clean": "rm -rf dist-tsc dist-tsgo",
+    "test:tsc": "node dist-tsc/src/index.js",
+    "test:tsgo": "node dist-tsgo/src/index.js",
+    "compare": "echo '=== TSC output ===' && cat dist-tsc/src/utils.js && echo '\n=== TSGO output ===' && cat dist-tsgo/src/utils.js"
+  },
+  "devDependencies": {
+    "@typescript/native-preview": "^7.0.0-dev.20260116.1",
+    "typescript": "^5.7.0"
+  }
+}
